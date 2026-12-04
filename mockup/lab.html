@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab portal · eReport prototype</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="lab">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="">eReport</a>
+    <nav class="nav" aria-label="Prototype screens">
+      <a href="lab.html" aria-current="page">Lab portal</a>
+      <a href="patient.html">Patient app</a>
+      <a href="doctor.html">Doctor view</a>
+      <a href="emergency.html">Emergency card</a>
+    </nav>
+    <span class="proto-badge">Prototype · sample data</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="side" aria-label="Lab menu">
+    <div class="org"><div class="av">CD</div><div><b>City Diagnostic Lab</b><span>Barishal · sample lab</span></div></div>
+    <a class="active" href="lab.html">Send a report</a>
+    <a href="#recent">Sent reports <span class="count">412</span></a>
+    <a href="#recent">Patients <span class="count">1,086</span></a>
+    <a href="#recent">Billing</a>
+    <div class="plan"><b>Lab plan · ৳3,000 a month</b>412 reports sent this month<div class="meter"><i></i></div>No limit on reports. Patients never pay.</div>
+  </aside>
+
+  <main class="main">
+    <h1>Send a report</h1>
+    <p class="sub">The patient gets an SMS and a plain-Bangla explanation. Nothing to install.</p>
+
+    <div class="grid-2 lab">
+      <section class="card" aria-labelledby="form-title">
+        <h2 class="panel-title" id="form-title">Report details</h2>
+        <label class="f" for="phone">Patient mobile number</label>
+        <input class="input" id="phone" value="01700-000482" inputmode="tel">
+        <label class="f" for="name">Patient name</label>
+        <input class="input" id="name" value="Rahima Begum">
+        <label class="f" for="tests">Tests in this report</label>
+        <input class="input" id="tests" value="HbA1c, Fasting glucose, Creatinine, CBC">
+        <label class="f">Report file</label>
+        <div class="drop">
+          <div class="file-ic">PDF</div>
+          <div><b>Rahima_Begum_12Nov.pdf</b><span>2 pages · 184 KB · sample file</span></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn blue" id="send">Send to patient</button>
+          <button class="btn secondary" id="reset" hidden>Send another</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="ai-title" aria-live="polite">
+        <h2 class="panel-title" id="ai-title">What eReport does with it</h2>
+        <ol class="steps" id="steps">
+          <li><span class="st"></span><span>Image check</span><span class="res">Sharp · 2 pages</span></li>
+          <li><span class="st"></span><span>Read Bangla and English text</span><span class="res">OCR · 1,240 words</span></li>
+          <li><span class="st"></span><span>Structure the values</span><span class="res">9 of 9 match the source</span></li>
+          <li><span class="st"></span><span>Rules engine</span><span class="res">2 high · 1 repeat test</span></li>
+          <li><span class="st"></span><span>Write Bangla summary</span><span class="res">No diagnosis · no medicine</span></li>
+          <li><span class="st"></span><span>Deliver</span><span class="res">SMS to 017•• ••• 482</span></li>
+        </ol>
+        <div class="sent" id="sent">
+          <div class="notice blue"><span class="ic">✓</span><span><b>Delivered.</b> Rahima got an SMS at 10:42 and can open the report now, even without a smartphone.</span></div>
+          <table class="vals">
+            <thead><tr><th>Test</th><th>Value</th><th>Range</th><th>Flag</th></tr></thead>
+            <tbody>
+              <tr><td>HbA1c</td><td class="v">8.2 %</td><td class="nw">below 5.7</td><td><span class="tag high">High</span></td></tr>
+              <tr><td>Fasting glucose</td><td class="v">9.8 mmol/L</td><td class="nw">3.9 – 5.5</td><td><span class="tag high">High</span></td></tr>
+              <tr><td>Creatinine</td><td class="v">0.9 mg/dL</td><td class="nw">0.5 – 1.1</td><td><span class="tag normal">Normal</span></td></tr>
+              <tr><td>Haemoglobin</td><td class="v">12.6 g/dL</td><td class="nw">12.0 – 15.5</td><td><span class="tag normal">Normal</span></td></tr>
+              <tr><td>CBC, 5 more</td><td class="v">All normal</td><td>—</td><td><span class="tag repeat">Repeat · 19 days</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="card recent" id="recent" aria-labelledby="recent-title">
+      <h2 id="recent-title">Sent today</h2>
+      <table class="vals">
+        <thead><tr><th>Time</th><th>Patient</th><th>Tests</th><th>Status</th><th>Flags</th></tr></thead>
+        <tbody>
+          <tr><td>10:15</td><td>Karim U.</td><td>Lipid profile</td><td><span class="tag ok">Opened</span></td><td>1 high</td></tr>
+          <tr><td>09:58</td><td>Shirin A.</td><td>CBC</td><td><span class="tag ok">Opened</span></td><td>None</td></tr>
+          <tr><td>09:31</td><td>Jahid H.</td><td>TSH</td><td><span class="tag normal">SMS only · QR card</span></td><td>None</td></tr>
+          <tr><td>09:12</td><td>Nasrin K.</td><td>Urine R/E</td><td><span class="tag ok">Opened</span></td><td>1 high</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

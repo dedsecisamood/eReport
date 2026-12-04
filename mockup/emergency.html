@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency card · eReport prototype</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="emergency">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="">eReport</a>
+    <nav class="nav" aria-label="Prototype screens">
+      <a href="lab.html">Lab portal</a>
+      <a href="patient.html">Patient app</a>
+      <a href="doctor.html">Doctor view</a>
+      <a href="emergency.html" aria-current="page">Emergency card</a>
+    </nav>
+    <span class="proto-badge">Prototype · sample data</span>
+  </div>
+</header>
+
+<main class="em-wrap">
+  <p class="em-top"><span class="dot"></span>Emergency view · opened by scanning the QR card</p>
+  <h1 style="font-size:30px;letter-spacing:-.8px;margin-top:10px">Rahima Begum</h1>
+  <p class="muted">Female · 52 · ID ER-4821-7730</p>
+
+  <div class="em-blood"><div><span>Blood group</span></div><b>B+</b></div>
+
+  <div class="em-list">
+    <div class="em-item"><span>Allergies</span><b>Penicillin</b><em>Added by the patient’s doctor, 3 Jun 2026</em></div>
+    <div class="em-item"><span>Current medicines</span><b>Metformin 500 mg, twice daily</b><em>Added by the patient’s doctor, 12 Nov 2026</em></div>
+    <div class="em-item"><span>Emergency contact</span><b>Son · 017•• ••• 315</b><em>Tap to call in the full app</em></div>
+  </div>
+
+  <div class="notice blue" style="margin-top:16px"><span class="ic">i</span><span>This is all a scan can show. Lab reports stay private until the patient shares a one-time code.</span></div>
+  <p class="muted" style="font-size:13px;margin-top:20px;text-align:center"><a href="patient.html">← Back to the patient app</a></p>
+</main>
+</body>
+</html>

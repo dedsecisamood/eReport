@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient app · eReport prototype</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="patient">
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="">eReport</a>
+    <nav class="nav" aria-label="Prototype screens">
+      <a href="lab.html">Lab portal</a>
+      <a href="patient.html" aria-current="page">Patient app</a>
+      <a href="doctor.html">Doctor view</a>
+      <a href="emergency.html">Emergency card</a>
+    </nav>
+    <span class="proto-badge">Prototype · sample data</span>
+  </div>
+</header>
+
+<div class="stage">
+  <div class="explain">
+    <p class="eyebrow">Patient app · Bangla</p>
+    <h1>Rahima reads her report in Bangla.</h1>
+    <p>The lab’s report arrives by SMS. eReport shows every value, flags what is out of range and explains it in plain words. It never diagnoses and never names a medicine.</p>
+    <ol>
+      <li><b>Home:</b> the new report, the AI summary, the HbA1c trend across labs and a repeat-test warning.</li>
+      <li><b>Reports:</b> every value with its normal range, and all past reports.</li>
+      <li><b>Share:</b> a one-time code for the doctor, valid for 30 minutes.</li>
+      <li><b>Card:</b> the free QR card for emergencies.</li>
+    </ol>
+  </div>
+
+  <div class="phone" role="region" aria-label="eReport patient app">
+    <div class="statusbar"><span>10:43</span><span aria-hidden="true">●●●● ▮</span></div>
+    <div class="app-head">
+      <span class="brand"><img src="assets/img/logo-mark.png" alt="">eReport</span>
+      <span class="lang">বাংলা · EN</span>
+    </div>
+
+    <div class="screens">
+      <!-- HOME -->
+      <section class="screen active" id="home" lang="bn">
+        <p class="hello">স্বাগতম, রহিমা</p>
+        <div class="sms">
+          <span class="ic">SMS</span>
+          <div><b>নতুন রিপোর্ট এসেছে</b><span>সিটি ডায়াগনস্টিক ল্যাব · আজ ১০:৪২</span></div>
+        </div>
+        <div class="pcard white">
+          <h3>১২ নভেম্বরের রিপোর্ট</h3>
+          <p class="meta">সিটি ডায়াগনস্টিক ল্যাব, বরিশাল · ৯টি ফলাফল</p>
+          <div class="rows">
+            <div class="prow"><div><p class="n">HbA1c</p><p class="v">8.2 %</p></div><span class="tag high">বেশি</span></div>
+            <div class="prow"><div><p class="n">Fasting glucose</p><p class="v">9.8 mmol/L</p></div><span class="tag high">বেশি</span></div>
+            <div class="prow"><div><p class="n">বাকি ৭টি ফলাফল</p><p class="v" style="font-size:15px">স্বাভাবিক</p></div><span class="tag normal">স্বাভাবিক</span></div>
+          </div>
+        </div>
+        <div class="ai">
+          <p class="lbl">AI ব্যাখ্যা</p>
+          <p>গত ৩ মাস ধরে আপনার রক্তে সুগার বেশি। মার্চ থেকে HbA1c ৭.১% থেকে বেড়ে ৮.২% হয়েছে। একজন মেডিসিন বিশেষজ্ঞ দেখান।</p>
+          <p class="disc">এটি রোগ নির্ণয় নয়। চিকিৎসার সিদ্ধান্ত নেবেন আপনার ডাক্তার।</p>
+        </div>
+        <div class="pcard trend">
+          <h3>HbA1c ট্রেন্ড · ২টি ল্যাব</h3>
+          <svg viewBox="0 0 330 132" role="img" aria-label="HbA1c rose from 7.1 percent in March to 7.6 in June and 8.2 in November">
+            <line x1="20" y1="93" x2="320" y2="93" stroke="#D10F5A" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>
+            <text x="320" y="88" text-anchor="end" font-size="10.5" fill="#D10F5A">6.5% সীমা</text>
+            <polyline points="40,72 165,55 295,34" fill="none" stroke="#0A6CC4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="40" cy="72" r="5.5" fill="#fff" stroke="#0A6CC4" stroke-width="3"/>
+            <circle cx="165" cy="55" r="5.5" fill="#fff" stroke="#0A6CC4" stroke-width="3"/>
+            <circle cx="295" cy="34" r="6.5" fill="#0A6CC4"/>
+            <text x="40" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#1D1D1F">7.1</text>
+            <text x="165" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#1D1D1F">7.6</text>
+            <text x="295" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1D1D1F">8.2</text>
+            <text x="40" y="116" text-anchor="middle" font-size="11" fill="#6E6E73">মার্চ</text>
+            <text x="40" y="129" text-anchor="middle" font-size="10" fill="#6E6E73">রূপসা ল্যাব</text>
+            <text x="165" y="116" text-anchor="middle" font-size="11" fill="#6E6E73">জুন</text>
+            <text x="165" y="129" text-anchor="middle" font-size="10" fill="#6E6E73">সিটি ল্যাব</text>
+            <text x="295" y="116" text-anchor="middle" font-size="11" fill="#6E6E73">নভেম্বর</text>
+            <text x="295" y="129" text-anchor="middle" font-size="10" fill="#6E6E73">সিটি ল্যাব</text>
+          </svg>
+        </div>
+        <div class="notice amber"><span class="ic">!</span><span>CBC টেস্টটি ১৯ দিন আগে শাপলা ডায়াগনস্টিকে করা হয়েছিল। আবার টেস্ট করার আগে ডাক্তারকে আগের রিপোর্টটি দেখান।</span></div>
+        <button class="btn full" data-go="report">পুরো রিপোর্ট দেখুন</button>
+      </section>
+
+      <!-- REPORT -->
+      <section class="screen" id="report" lang="bn">
+        <p class="hello">রিপোর্ট</p>
+        <div class="pcard white">
+          <h3>১২ নভেম্বর · সিটি ডায়াগনস্টিক ল্যাব</h3>
+          <p class="meta">স্বাভাবিক সীমা পাশে দেওয়া আছে</p>
+          <div class="rows">
+            <div class="prow"><div><p class="n">HbA1c</p><p class="v">8.2 %</p><p class="r">স্বাভাবিক: 5.7-এর নিচে</p></div><span class="tag high">বেশি</span></div>
+            <div class="prow"><div><p class="n">Fasting glucose</p><p class="v">9.8 mmol/L</p><p class="r">স্বাভাবিক: 3.9 – 5.5</p></div><span class="tag high">বেশি</span></div>
+            <div class="prow"><div><p class="n">Creatinine</p><p class="v">0.9 mg/dL</p><p class="r">স্বাভাবিক: 0.5 – 1.1</p></div><span class="tag normal">স্বাভাবিক</span></div>
+            <div class="prow"><div><p class="n">Haemoglobin</p><p class="v">12.6 g/dL</p><p class="r">স্বাভাবিক: 12.0 – 15.5</p></div><span class="tag normal">স্বাভাবিক</span></div>
+            <div class="prow"><div><p class="n">WBC</p><p class="v">7.2 ×10⁹/L</p><p class="r">স্বাভাবিক: 4.0 – 11.0</p></div><span class="tag normal">স্বাভাবিক</span></div>
+            <div class="prow"><div><p class="n">Platelets</p><p class="v">245 ×10⁹/L</p><p class="r">স্বাভাবিক: 150 – 400</p></div><span class="tag normal">স্বাভাবিক</span></div>
+          </div>
+        </div>
+        <div class="pcard">
+          <h3>আগের রিপোর্ট · ৩টি ল্যাব</h3>
+          <div class="rows">
+            <div class="prow"><div><p class="n">২৪ অক্টোবর · শাপলা ডায়াগনস্টিক</p><p class="v" style="font-size:15px">CBC</p></div><span class="tag normal">স্বাভাবিক</span></div>
+            <div class="prow"><div><p class="n">৩ জুন · সিটি ডায়াগনস্টিক ল্যাব</p><p class="v" style="font-size:15px">HbA1c 7.6 %</p></div><span class="tag high">বেশি</span></div>
+            <div class="prow"><div><p class="n">১০ মার্চ · রূপসা ল্যাব</p><p class="v" style="font-size:15px">HbA1c 7.1 %, Lipid</p></div><span class="tag high">বেশি</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHARE -->
+      <section class="screen" id="share" lang="bn">
+        <p class="hello">ডাক্তারকে দেখান</p>
+        <div class="pcard white" style="text-align:center">
+          <p class="meta">এই কোডটি ডাক্তারকে দিন</p>
+          <p class="code" lang="en">482 917</p>
+          <p class="meta">৩০ মিনিট পর কোডটি নিজে থেকে বাতিল হবে</p>
+        </div>
+        <div class="pcard">
+          <h3>ডাক্তার যা দেখবেন</h3>
+          <ul class="shared-list" style="margin-top:8px">
+            <li>৩টি ল্যাবের ৪টি রিপোর্ট</li>
+            <li>HbA1c ট্রেন্ড ও আগের টেস্ট</li>
+            <li>রক্তের গ্রুপ ও অ্যালার্জি</li>
+          </ul>
+        </div>
+        <div class="notice blue"><span class="ic">i</span><span>আপনি অনুমতি না দিলে কেউ আপনার রিপোর্ট দেখতে পারবে না।</span></div>
+        <button class="btn secondary full">শেয়ার বন্ধ করুন</button>
+      </section>
+
+      <!-- CARD -->
+      <section class="screen" id="card" lang="bn">
+        <p class="hello">জরুরি কার্ড</p>
+        <div class="ecard">
+          <div class="top"><b>রহিমা বেগম</b><span class="brand" style="color:#fff;font-size:14px"><img src="assets/img/logo-mark.png" alt="" style="width:20px;height:19px">eReport</span></div>
+          <div class="qr"><img src="assets/img/qr-sample.svg" alt="Sample QR code for the emergency card"></div>
+          <p class="id" lang="en">ID ER-4821-7730 · sample</p>
+          <div class="facts">
+            <div class="fact"><span>রক্তের গ্রুপ</span><b>B+</b></div>
+            <div class="fact"><span>অ্যালার্জি</span><b lang="en">Penicillin</b></div>
+          </div>
+        </div>
+        <p class="meta" style="text-align:center">স্মার্টফোন না থাকলেও চলবে। কার্ডটি ল্যাব থেকে বিনামূল্যে প্রিন্ট করে দেওয়া হয়।</p>
+        <a class="btn full" href="emergency.html">স্ক্যান করলে যা দেখা যায়</a>
+      </section>
+    </div>
+
+    <nav class="tabbar" aria-label="App tabs">
+      <button class="active" data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>হোম</button>
+      <button data-tab="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>রিপোর্ট</button>
+      <button data-tab="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>শেয়ার</button>
+      <button data-tab="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4v4H7zM14 10h4M14 14h3"/></svg>কার্ড</button>
+    </nav>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

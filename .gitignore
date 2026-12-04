@@ -1,0 +1,18 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets: never commit keys
+.env
+.env.*
+!.env.example
+
+# Build output and dependencies (build phase)
+node_modules/
+.next/
+dist/
+__pycache__/
+*.pyc
+.venv/
