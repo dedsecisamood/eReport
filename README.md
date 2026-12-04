@@ -138,7 +138,7 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-The lab upload and AI steps are simulated in the browser. Every name, lab and value is sample data.
+Sending a report, the patient app and the doctor’s code are simulated in the browser. Every name, lab and value is sample data.
 
 ## Business model
 

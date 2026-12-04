@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lab portal · eReport prototype</title>
+<title>Step 1 · Lab portal · eReport prototype</title>
+<meta name="description" content="The lab sends a report to the patient’s phone number. eReport prototype, step 1.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,93 +13,115 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body data-page="lab">
-<header class="topbar">
-  <div class="topbar-inner">
+<header class="bar">
+  <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="">eReport</a>
-    <nav class="nav" aria-label="Prototype screens">
-      <a href="lab.html" aria-current="page">Lab portal</a>
-      <a href="patient.html">Patient app</a>
-      <a href="doctor.html">Doctor view</a>
+    <nav aria-label="Prototype screens">
+      <a href="lab.html" aria-current="page">Lab</a>
+      <a href="patient.html">Patient</a>
+      <a href="doctor.html">Doctor</a>
       <a href="emergency.html">Emergency card</a>
     </nav>
-    <span class="proto-badge">Prototype · sample data</span>
+    <span class="pill">Prototype · sample data</span>
   </div>
 </header>
 
-<div class="shell">
-  <aside class="side" aria-label="Lab menu">
-    <div class="org"><div class="av">CD</div><div><b>City Diagnostic Lab</b><span>Barishal · sample lab</span></div></div>
-    <a class="active" href="lab.html">Send a report</a>
-    <a href="#recent">Sent reports <span class="count">412</span></a>
-    <a href="#recent">Patients <span class="count">1,086</span></a>
-    <a href="#recent">Billing</a>
-    <div class="plan"><b>Lab plan · ৳3,000 a month</b>412 reports sent this month<div class="meter"><i></i></div>No limit on reports. Patients never pay.</div>
-  </aside>
+<main class="wrap">
+  <nav class="steps" aria-label="Tour">
+    <ol>
+      <li><a href="lab.html" aria-current="step"><span>1</span>Lab</a></li>
+      <li><a href="patient.html"><span>2</span>Patient</a></li>
+      <li><a href="doctor.html"><span>3</span>Doctor</a></li>
+      <li><a href="emergency.html"><span>4</span>Emergency</a></li>
+    </ol>
+  </nav>
 
-  <main class="main">
-    <h1>Send a report</h1>
-    <p class="sub">The patient gets an SMS and a plain-Bangla explanation. Nothing to install.</p>
+  <div class="story">
+    <p class="eyebrow">Step 1 · The lab</p>
+    <h1>One upload. That’s the lab’s whole job.</h1>
+    <p>The lab sends the report it already prints to the patient’s phone number. No new machines. No software to install.</p>
+    <p class="hint">Try it: press <b>Send to patient</b>.</p>
+  </div>
 
-    <div class="grid-2 lab">
-      <section class="card" aria-labelledby="form-title">
-        <h2 class="panel-title" id="form-title">Report details</h2>
-        <label class="f" for="phone">Patient mobile number</label>
-        <input class="input" id="phone" value="01700-000482" inputmode="tel">
-        <label class="f" for="name">Patient name</label>
-        <input class="input" id="name" value="Rahima Begum">
-        <label class="f" for="tests">Tests in this report</label>
-        <input class="input" id="tests" value="HbA1c, Fasting glucose, Creatinine, CBC">
-        <label class="f">Report file</label>
-        <div class="drop">
-          <div class="file-ic">PDF</div>
-          <div><b>Rahima_Begum_12Nov.pdf</b><span>2 pages · 184 KB · sample file</span></div>
+  <div class="window">
+    <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span class="addr">eReport · Lab portal</span></div>
+    <div class="app">
+      <aside class="side" aria-label="Lab portal menu">
+        <div class="org"><span class="av">CD</span><div><b>City Diagnostic Lab</b><span>Barishal</span></div></div>
+        <span class="item current">Send a report</span>
+        <span class="item">Sent reports <em>412</em></span>
+        <span class="item">Patients <em>1,086</em></span>
+        <span class="item">Billing</span>
+      </aside>
+
+      <div class="app-main">
+        <h2>Send a report</h2>
+        <p class="sub">The patient gets an SMS in a moment, and the report explained in Bangla.</p>
+
+        <div class="cols">
+          <form class="panel" id="send-form" autocomplete="off">
+            <h3>Report details</h3>
+            <div class="field"><label for="f-phone">Patient’s mobile number</label><input id="f-phone" value="01700-000482" inputmode="tel"></div>
+            <div class="field"><label for="f-name">Patient’s name</label><input id="f-name" value="Rahima Begum"></div>
+            <div class="field"><label for="f-tests">Tests</label><input id="f-tests" value="HbA1c, fasting glucose, creatinine, CBC"></div>
+            <div class="field">
+              <span class="label-like" id="file-label">Report file</span>
+              <div class="file" aria-labelledby="file-label"><span class="doc" aria-hidden="true">PDF</span><div><b>Rahima_Begum_12Nov.pdf</b><span>2 pages · sample file</span></div></div>
+            </div>
+            <button class="btn full" type="submit" id="send-btn">Send to patient</button>
+          </form>
+
+          <section class="panel delivery" aria-live="polite" aria-label="Delivery status">
+            <div class="state" data-state="idle">
+              <span class="orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg></span>
+              <h3>Ready to send</h3>
+              <p>Check the number, then press Send. That’s it.</p>
+            </div>
+            <div class="state" data-state="sending" hidden>
+              <span class="orb spin" aria-hidden="true"></span>
+              <h3>Sending to Rahima…</h3>
+              <p>Preparing her report in Bangla.</p>
+            </div>
+            <div class="state" data-state="sent" hidden>
+              <span class="orb done" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+              <h3>Delivered</h3>
+              <p>Rahima Begum · 01700-000482</p>
+              <div class="bubble" lang="bn">eReport: সিটি ডায়াগনস্টিক ল্যাব থেকে আপনার নতুন রিপোর্ট এসেছে। সহজ বাংলায় খুলে দেখুন।<small>SMS · 10:42</small></div>
+              <a class="btn small" href="patient.html" style="margin-top:18px">See it on her phone</a>
+              <button class="btn ghost small" type="button" id="reset-btn">Send another</button>
+            </div>
+          </section>
         </div>
-        <div class="form-actions">
-          <button class="btn blue" id="send">Send to patient</button>
-          <button class="btn secondary" id="reset" hidden>Send another</button>
-        </div>
-      </section>
 
-      <section class="card" aria-labelledby="ai-title" aria-live="polite">
-        <h2 class="panel-title" id="ai-title">What eReport does with it</h2>
-        <ol class="steps" id="steps">
-          <li><span class="st"></span><span>Image check</span><span class="res">Sharp · 2 pages</span></li>
-          <li><span class="st"></span><span>Read Bangla and English text</span><span class="res">OCR · 1,240 words</span></li>
-          <li><span class="st"></span><span>Structure the values</span><span class="res">9 of 9 match the source</span></li>
-          <li><span class="st"></span><span>Rules engine</span><span class="res">2 high · 1 repeat test</span></li>
-          <li><span class="st"></span><span>Write Bangla summary</span><span class="res">No diagnosis · no medicine</span></li>
-          <li><span class="st"></span><span>Deliver</span><span class="res">SMS to 017•• ••• 482</span></li>
-        </ol>
-        <div class="sent" id="sent">
-          <div class="notice blue"><span class="ic">✓</span><span><b>Delivered.</b> Rahima got an SMS at 10:42 and can open the report now, even without a smartphone.</span></div>
-          <table class="vals">
-            <thead><tr><th>Test</th><th>Value</th><th>Range</th><th>Flag</th></tr></thead>
-            <tbody>
-              <tr><td>HbA1c</td><td class="v">8.2 %</td><td class="nw">below 5.7</td><td><span class="tag high">High</span></td></tr>
-              <tr><td>Fasting glucose</td><td class="v">9.8 mmol/L</td><td class="nw">3.9 – 5.5</td><td><span class="tag high">High</span></td></tr>
-              <tr><td>Creatinine</td><td class="v">0.9 mg/dL</td><td class="nw">0.5 – 1.1</td><td><span class="tag normal">Normal</span></td></tr>
-              <tr><td>Haemoglobin</td><td class="v">12.6 g/dL</td><td class="nw">12.0 – 15.5</td><td><span class="tag normal">Normal</span></td></tr>
-              <tr><td>CBC, 5 more</td><td class="v">All normal</td><td>—</td><td><span class="tag repeat">Repeat · 19 days</span></td></tr>
+        <div class="table-wrap">
+          <table>
+            <caption>Sent today</caption>
+            <thead><tr><th scope="col">Time</th><th scope="col">Patient</th><th scope="col">Tests</th><th scope="col">Status</th></tr></thead>
+            <tbody id="sent-rows">
+              <tr><td>10:15</td><td>Karim U.</td><td>Lipid profile</td><td><span class="st open">Opened</span></td></tr>
+              <tr><td>09:52</td><td>Nasrin A.</td><td>CBC</td><td><span class="st open">Opened</span></td></tr>
+              <tr><td>09:31</td><td>Jamal H.</td><td>Thyroid panel</td><td><span class="st sent">Delivered</span></td></tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
     </div>
+  </div>
 
-    <section class="card recent" id="recent" aria-labelledby="recent-title">
-      <h2 id="recent-title">Sent today</h2>
-      <table class="vals">
-        <thead><tr><th>Time</th><th>Patient</th><th>Tests</th><th>Status</th><th>Flags</th></tr></thead>
-        <tbody>
-          <tr><td>10:15</td><td>Karim U.</td><td>Lipid profile</td><td><span class="tag ok">Opened</span></td><td>1 high</td></tr>
-          <tr><td>09:58</td><td>Shirin A.</td><td>CBC</td><td><span class="tag ok">Opened</span></td><td>None</td></tr>
-          <tr><td>09:31</td><td>Jahid H.</td><td>TSH</td><td><span class="tag normal">SMS only · QR card</span></td><td>None</td></tr>
-          <tr><td>09:12</td><td>Nasrin K.</td><td>Urine R/E</td><td><span class="tag ok">Opened</span></td><td>1 high</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
-</div>
+  <div class="next">
+    <a class="prev" href="index.html">Overview</a>
+    <a class="btn dark" href="patient.html">Next: what Rahima sees</a>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><b>eReport</b> by Team doTs</span>
+    <span class="sp"></span>
+    <span>Prototype. Every name, lab and value is sample data.</span>
+    <a href="https://github.com/dedsecisamood/eReport">GitHub</a>
+  </div>
+</footer>
 <script src="assets/js/app.js"></script>
 </body>
 </html>

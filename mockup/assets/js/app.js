@@ -1,108 +1,151 @@
-/* eReport · Round 1 static prototype
-   UI behaviour only. No network calls, no storage, no AI: every result
-   on screen is sample data written into the HTML. The real pipeline is
-   built from 11 December 2026 (see docs/build-plan.md). */
-
+/* eReport · Round 1 prototype interactions.
+   UI only: no network requests, no storage, no real data. */
 (function () {
-  'use strict';
+  "use strict";
+  var page = document.body.getAttribute("data-page");
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var params = new URLSearchParams(window.location.search);
-  var page = document.body.getAttribute('data-page');
+  /* ---------- Patient app: tabs ---------- */
+  if (page === "patient") {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabbar [role=tab]"));
+    var scroller = document.querySelector(".phone .screens");
 
-  /* ---------- lab portal: simulated pipeline ---------- */
-  if (page === 'lab') {
-    var steps = Array.prototype.slice.call(document.querySelectorAll('#steps li'));
-    var sendBtn = document.getElementById('send');
-    var resetBtn = document.getElementById('reset');
-    var sent = document.getElementById('sent');
-    var timer = null;
-
-    var paint = function (doneCount, running) {
-      steps.forEach(function (li, i) {
-        li.classList.toggle('done', i < doneCount);
-        li.classList.toggle('run', running && i === doneCount);
-      });
-      var finished = doneCount >= steps.length;
-      sent.classList.toggle('show', finished);
-      sendBtn.hidden = finished;
-      resetBtn.hidden = !finished;
-      sendBtn.disabled = running && !finished;
-    };
-
-    var run = function () {
-      var i = 0;
-      paint(0, true);
-      timer = window.setInterval(function () {
-        i += 1;
-        paint(i, i < steps.length);
-        if (i >= steps.length) { window.clearInterval(timer); }
-      }, 700);
-    };
-
-    sendBtn.addEventListener('click', run);
-    resetBtn.addEventListener('click', function () {
-      window.clearInterval(timer);
-      paint(0, false);
-    });
-
-    var state = params.get('state');
-    if (state === 'done') { paint(steps.length, false); }
-    if (state === 'run') { paint(Number(params.get('step') || 0), true); }
-  }
-
-  /* ---------- patient app: tabs ---------- */
-  if (page === 'patient') {
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
-    var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-    var scroller = document.querySelector('.screens');
-
-    var show = function (id) {
-      screens.forEach(function (s) { s.classList.toggle('active', s.id === id); });
+    function selectTab(name, focus) {
       tabs.forEach(function (t) {
-        var on = t.getAttribute('data-tab') === id;
-        t.classList.toggle('active', on);
-        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+        var on = t.getAttribute("data-tab") === name;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+        var panel = document.getElementById(t.getAttribute("aria-controls"));
+        if (panel) panel.classList.toggle("active", on);
       });
-      scroller.scrollTop = 0;
-    };
+      if (scroller) scroller.scrollTop = 0;
+    }
 
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () { show(t.getAttribute('data-tab')); });
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (b) {
-      b.addEventListener('click', function () { show(b.getAttribute('data-go')); });
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab")); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, n = null;
+        if (k === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+        if (k === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (k === "Home") n = tabs[0];
+        if (k === "End") n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); selectTab(n.getAttribute("data-tab"), true); }
+      });
     });
 
-    var tab = params.get('tab');
-    if (tab && document.getElementById(tab)) { show(tab); }
+    document.querySelectorAll("[data-go]").forEach(function (b) {
+      b.addEventListener("click", function () { selectTab(b.getAttribute("data-go")); });
+    });
+
+    var hash = (location.hash || "").replace("#", "");
+    if (["home", "report", "share", "card"].indexOf(hash) > -1) selectTab(hash);
   }
 
-  /* ---------- doctor view: code gate ---------- */
-  if (page === 'doctor') {
-    var gate = document.getElementById('gate');
-    var record = document.getElementById('record');
-    var form = document.getElementById('code-form');
-    var inputs = Array.prototype.slice.call(form.querySelectorAll('input'));
+  /* ---------- Lab portal: send a report ---------- */
+  if (page === "lab") {
+    var form = document.getElementById("send-form");
+    var btn = document.getElementById("send-btn");
+    var reset = document.getElementById("reset-btn");
+    var rows = document.getElementById("sent-rows");
+    var added = null;
 
-    inputs.forEach(function (input, i) {
-      input.addEventListener('input', function () {
-        input.value = input.value.replace(/\D/g, '').slice(0, 1);
-        if (input.value && inputs[i + 1]) { inputs[i + 1].focus(); }
+    function show(state) {
+      document.querySelectorAll(".delivery .state").forEach(function (s) {
+        s.hidden = s.getAttribute("data-state") !== state;
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      show("sending");
+      setTimeout(function () {
+        show("sent");
+        btn.textContent = "Sent";
+        if (window.innerWidth < 980) {
+          document.querySelector(".delivery").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        }
+        if (!added) {
+          added = document.createElement("tr");
+          added.innerHTML = "<td>10:42</td><td>Rahima B.</td><td>HbA1c, glucose, creatinine, CBC</td><td><span class=\"st sent\">Delivered</span></td>";
+          rows.insertBefore(added, rows.firstChild);
+        }
+      }, reduceMotion ? 300 : 1600);
+    });
+
+    reset.addEventListener("click", function () {
+      show("idle");
+      btn.disabled = false;
+      btn.textContent = "Send to patient";
+      btn.focus();
+    });
+  }
+
+  /* ---------- Doctor view: one-time code ---------- */
+  if (page === "doctor") {
+    var codeForm = document.getElementById("code-form");
+    var inputs = Array.prototype.slice.call(codeForm.querySelectorAll("input"));
+    var err = document.getElementById("code-err");
+    var gate = document.getElementById("gate");
+    var record = document.getElementById("record");
+    var timerEl = document.getElementById("timer");
+    var endBtn = document.getElementById("end-btn");
+    var ticking = null;
+
+    inputs.forEach(function (inp, i) {
+      inp.addEventListener("input", function () {
+        inp.value = inp.value.replace(/\D/g, "").slice(-1);
+        err.textContent = "";
+        if (inp.value && inputs[i + 1]) inputs[i + 1].focus();
+      });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key === "Backspace" && !inp.value && inputs[i - 1]) inputs[i - 1].focus();
+      });
+      inp.addEventListener("paste", function (e) {
+        var text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "");
+        if (!text) return;
+        e.preventDefault();
+        inputs.forEach(function (x, j) { x.value = text[j] || ""; });
+        (inputs[Math.min(text.length, inputs.length) - 1] || inputs[0]).focus();
       });
     });
 
-    var open = function () {
-      gate.hidden = true;
-      record.classList.add('show');
-      window.scrollTo(0, 0);
-    };
+    function startTimer() {
+      var left = 30 * 60;
+      clearInterval(ticking);
+      function draw() {
+        var m = Math.floor(left / 60), s = left % 60;
+        timerEl.textContent = "Access ends in " + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+      draw();
+      ticking = setInterval(function () { left = Math.max(0, left - 1); draw(); }, 1000);
+    }
 
-    form.addEventListener('submit', function (e) {
+    function openRecord() {
+      gate.hidden = true;
+      record.hidden = false;
+      startTimer();
+      record.setAttribute("tabindex", "-1");
+      record.focus({ preventScroll: true });
+    }
+
+    codeForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var code = inputs.map(function (x) { return x.value; }).join('');
-      if (code.length === 6) { open(); }
+      var code = inputs.map(function (x) { return x.value; }).join("");
+      if (code.length < 6) { err.textContent = "Enter all six digits."; return; }
+      if (code !== "482917") { err.textContent = "That code didn’t work. Try the sample code 482 917."; return; }
+      openRecord();
     });
 
-    if (params.get('state') === 'open') { open(); }
+    endBtn.addEventListener("click", function () {
+      clearInterval(ticking);
+      record.hidden = true;
+      gate.hidden = false;
+      inputs[0].focus();
+    });
+
+    if (/[?&]open=1/.test(location.search)) openRecord();
   }
 })();

@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>eReport · Every lab report, one record, explained in Bangla</title>
-<meta name="description" content="eReport collects lab reports straight from the lab, reads them with AI and explains them to the patient in Bangla. Round 1 prototype for Aethermind 2026.">
+<title>eReport · Every lab report. One record.</title>
+<meta name="description" content="eReport sends lab reports straight to the patient’s phone and explains them in plain Bangla. Doctors see the whole history with one code. Interactive prototype by Team doTs.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,100 +13,153 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html"><img src="assets/img/logo-mark.png" alt="">eReport</a>
-    <nav class="nav" aria-label="Prototype screens">
-      <a href="lab.html">Lab portal</a>
-      <a href="patient.html">Patient app</a>
-      <a href="doctor.html">Doctor view</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-current="page"><img src="assets/img/logo-mark.png" alt="">eReport</a>
+    <nav aria-label="Prototype screens">
+      <a href="lab.html">Lab</a>
+      <a href="patient.html">Patient</a>
+      <a href="doctor.html">Doctor</a>
       <a href="emergency.html">Emergency card</a>
     </nav>
-    <span class="proto-badge">Prototype · sample data</span>
+    <span class="pill">Prototype · sample data</span>
   </div>
 </header>
 
-<main class="container">
+<main>
   <section class="hero">
-    <div>
-      <p class="eyebrow">UN SDG Target 3.8 · Medical and Healthcare</p>
-      <h1>Every lab report.<br>One record.<br><span>Explained in Bangla.</span></h1>
-      <p class="lede">eReport takes each report straight from the lab, reads it with AI and tells the patient what it means. Doctors see the whole history with one code.</p>
-      <div class="actions">
-        <a class="btn" href="lab.html">Start with the lab</a>
-        <a class="btn secondary" href="patient.html">See the patient app</a>
+    <div class="wrap">
+      <span class="pill">Interactive prototype</span>
+      <h1>Every lab report.<br><span>One record.</span></h1>
+      <p class="lede">eReport sends lab reports straight to the patient’s phone and explains them in plain Bangla. Doctors see the whole history with one code.</p>
+      <div class="ctas">
+        <a class="btn" href="lab.html">Take the tour</a>
+        <a class="btn ghost chev" href="patient.html">Open the patient app</a>
       </div>
     </div>
-    <img class="hero-mark" src="assets/img/logo-mark.png" alt="eReport logo">
-  </section>
-
-  <section aria-labelledby="flow">
-    <p class="eyebrow" id="flow">Walk through the core flow</p>
-    <h2 class="sr-only">Four screens</h2>
-    <div class="roles" style="margin-top:16px">
-      <a class="role" href="lab.html">
-        <span class="num">01 · Lab</span>
-        <h3>Upload a report</h3>
-        <p>Lab staff send a PDF to the patient’s phone number. The AI reads it in seconds.</p>
-        <span class="go">Open lab portal →</span>
-      </a>
-      <a class="role" href="patient.html">
-        <span class="num">02 · Patient</span>
-        <h3>Read it in Bangla</h3>
-        <p>Every value, what’s out of range, the trend across labs and a repeat-test warning.</p>
-        <span class="go">Open patient app →</span>
-      </a>
-      <a class="role" href="doctor.html">
-        <span class="num">03 · Doctor</span>
-        <h3>See the whole history</h3>
-        <p>With a one-time code from the patient, every report from every lab on one timeline.</p>
-        <span class="go">Open doctor view →</span>
-      </a>
-      <a class="role" href="emergency.html">
-        <span class="num">04 · Emergency</span>
-        <h3>Scan the QR card</h3>
-        <p>For people without a smartphone. A scan shows only blood group, allergies and medicines.</p>
-        <span class="go">Open emergency card →</span>
-      </a>
+    <div class="hero-stage">
+      <div class="phone" role="img" aria-label="The eReport patient app in Bangla: a new report from City Diagnostic Lab, two values marked high, a plain-Bangla explanation and a repeat-test warning.">
+        <div class="glass" aria-hidden="true">
+          <div class="island"></div>
+          <div class="status">10:43</div>
+          <div class="app-head"><span class="brand"><img src="assets/img/logo-mark.png" alt="">eReport</span><span class="lang">বাংলা</span></div>
+          <div class="screens" lang="bn">
+            <div class="screen active">
+              <p class="hello">স্বাগতম, রহিমা</p>
+              <div class="sms"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><b>নতুন রিপোর্ট এসেছে</b><span>সিটি ডায়াগনস্টিক ল্যাব · আজ ১০:৪২</span></div></div>
+              <div class="card">
+                <h3>১২ নভেম্বরের রিপোর্ট</h3>
+                <p class="meta">সিটি ডায়াগনস্টিক ল্যাব, বরিশাল · ৯টি ফলাফল</p>
+                <div class="rows">
+                  <div class="row"><div><p class="n">HbA1c</p><p class="v">8.2 %</p></div><span class="tag high">বেশি</span></div>
+                  <div class="row"><div><p class="n">Fasting glucose</p><p class="v">9.8 mmol/L</p></div><span class="tag high">বেশি</span></div>
+                  <div class="row"><div><p class="n">বাকি ৭টি ফলাফল</p><p class="v sm">সব স্বাভাবিক</p></div><span class="tag ok">স্বাভাবিক</span></div>
+                </div>
+              </div>
+              <div class="explain-box"><p class="lbl">সহজ ভাষায়</p><p>গত ৩ মাস ধরে আপনার রক্তে সুগার বেশি। একজন মেডিসিন বিশেষজ্ঞ দেখান।</p></div>
+              <div class="note amber"><span class="ic">!</span><span>CBC টেস্টটি ১৯ দিন আগে করা হয়েছিল। আবার করার আগে ডাক্তারকে দেখান।</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="ai-title">
-    <p class="eyebrow">How the AI works</p>
-    <h2 id="ai-title">AI reads. Rules decide. Doctors treat.</h2>
-    <div class="pipeline">
-      <div class="pipe"><span class="n">1</span><h3>Capture</h3><p>A PDF from the lab or a phone photo. Blurry photos are rejected before anything runs.</p><span class="who">Our image check</span></div>
-      <div class="pipe"><span class="n">2</span><h3>Read</h3><p>OCR pulls Bangla and English text from any lab’s format.</p><span class="who">OCR API</span></div>
-      <div class="pipe"><span class="n">3</span><h3>Structure</h3><p>A language model turns text into tests, values, units and ranges. Every number must match the source.</p><span class="who">LLM + our validator</span></div>
-      <div class="pipe key"><span class="n">4</span><h3>Judge</h3><p>Our rules engine flags high, low and critical values and catches repeat tests across labs.</p><span class="who">Our rules engine</span></div>
-      <div class="pipe"><span class="n">5</span><h3>Explain</h3><p>Plain Bangla from checked data only. Points to a specialist, never names a medicine.</p><span class="who">LLM + our guardrails</span></div>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The problem</p>
+        <h2>Ask a family where their reports are. You’ll get a plastic bag.</h2>
+      </div>
+      <div class="trio">
+        <div><p class="num">01</p><h3>Paper gets lost.</h3><p>Every lab prints its own report. Families keep them in bags, drawers and phones full of blurry photos.</p></div>
+        <div><p class="num">02</p><h3>Tests get repeated.</h3><p>Without last month’s report, the same test is ordered again, and the family pays again.</p></div>
+        <div><p class="num">03</p><h3>Numbers go unexplained.</h3><p>Values, units and ranges in English. Nobody sits down to say what they mean.</p></div>
+      </div>
     </div>
+  </section>
 
-    <div class="honest">
-      <div class="card soft">
-        <h3>What this prototype is</h3>
-        <ul>
-          <li>A static, frontend-only mockup for Aethermind 2026 Round 1.</li>
-          <li>Every name, lab and value is sample data.</li>
-          <li>The lab upload and AI steps are simulated in the browser.</li>
-        </ul>
+  <section class="section alt" id="tour">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">How it works</p>
+        <h2>Four screens. One record.</h2>
+        <p>Follow one report from the lab to a doctor’s desk. Every screen is clickable.</p>
       </div>
-      <div class="card soft">
-        <h3>What we build from December 11</h3>
-        <ul>
-          <li>The real AI pipeline, rules engine and test dictionary.</li>
-          <li>Database, consent codes and SMS delivery.</li>
-          <li>Tested on 200 sample reports. Target: 95% of values read correctly.</li>
-        </ul>
+      <div class="tour-grid">
+        <a class="tile" href="lab.html">
+          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <span class="step">Step 1 · The lab</span>
+          <h3>Upload once.</h3>
+          <p>The lab sends the report it already prints. Nothing to install, nothing to learn.</p>
+          <span class="go">Open the lab portal</span>
+        </a>
+        <a class="tile" href="patient.html">
+          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+          <span class="step">Step 2 · The patient</span>
+          <h3>Read it in Bangla.</h3>
+          <p>An SMS, then every value explained: what’s high, what’s normal and which doctor to see.</p>
+          <span class="go">Open the patient app</span>
+        </a>
+        <a class="tile" href="doctor.html">
+          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></span>
+          <span class="step">Step 3 · The doctor</span>
+          <h3>Share with a code.</h3>
+          <p>Six digits open her whole history, from every lab, for thirty minutes. Then it locks.</p>
+          <span class="go">Open the doctor view</span>
+        </a>
+        <a class="tile" href="emergency.html">
+          <span class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><path d="M14.5 14.5h2v2M20.5 14.5v6h-6v-2"/></svg></span>
+          <span class="step">Step 4 · No smartphone</span>
+          <h3>Scan the card.</h3>
+          <p>A free QR card from the lab. In an emergency, a scan shows only what saves time.</p>
+          <span class="go">Open the emergency card</span>
+        </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Built to be trusted</p>
+        <h2>Clear for patients. Careful by design.</h2>
+      </div>
+      <div class="promises">
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 16.6 12 21 12 21z"/></svg>
+          <h3>Never a diagnosis.</h3>
+          <p>eReport explains results and points to the right specialist. It never names a medicine. Doctors decide.</p>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Her code, her choice.</h3>
+          <p>No one opens a report without a one-time code from the patient. Every code expires in 30 minutes.</p>
+        </div>
+        <div class="promise">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+          <h3>Works on any phone.</h3>
+          <p>An SMS for every report. A printed QR card for anyone without a smartphone. Free for patients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing alt section">
+    <div class="wrap">
+      <h2>See it for yourself.</h2>
+      <p>Four screens, two minutes. Start where every report starts: at the lab.</p>
+      <a class="btn" href="lab.html">Take the tour</a>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <span>eReport by Team doTs · University of Global Village, Barishal</span>
-    <span>Aethermind 2026 Round 1 prototype · MIT licence</span>
+<footer class="foot">
+  <div class="wrap">
+    <span><b>eReport</b> by Team doTs</span>
+    <span class="sp"></span>
+    <span>Prototype. Every name, lab and value is sample data.</span>
+    <a href="https://github.com/dedsecisamood/eReport">GitHub</a>
   </div>
 </footer>
 </body>
